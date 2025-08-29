@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="skinQuizApp">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Skin Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app-quiz.js"></script>
+</head>
+
+<body ng-controller="SkinQuizController as quiz">
+
+  <div class="header">
+    <h2>QUESTIONS TO KNOW YOUR SKIN</h2>
+  </div>
+
+  <form class="questionnaire" name="quizForm" novalidate>
+
+    <div class="quiz-in-progress" ng-if="!quiz.isComplete()">
+      <div class="question-box">
+        <div class="question-header">
+          <span>{{ (quiz.currentQuestionIndex + 1) + '. ' + quiz.questions[quiz.currentQuestionIndex].text }}</span>
+        </div>
+
+        <div class="options">
+          <label ng-repeat="option in quiz.questions[quiz.currentQuestionIndex].options">
+            <input type="radio"
+                   name="question-{{quiz.currentQuestionIndex}}"
+                   ng-model="quiz.answers[quiz.currentQuestionIndex]"
+                   ng-value="option"
+                   ng-change="quiz.nextQuestion()" />
+            {{ option }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="complete-message" ng-if="quiz.isComplete()">
+      <h3>Thanks! You've completed the quiz.</h3>
+      <p>Your responses:</p>
+      <ul>
+        <li ng-repeat="answer in quiz.answers track by $index">
+          Q{{ $index + 1 }}: {{ answer }}
+        </li>
+      </ul>
+    </div>
+
+  </form>
+
+</body>
+</html> 

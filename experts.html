@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="expertApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Experts - LILAC</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="ExpertController">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="left-nav">
+      <div class="menu-icon">&#9776;</div>
+      <span class="logo">LILAC</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">HOME</a>
+      <a href="#">PRODUCTS</a>
+      <a href="#">EXPERT</a>
+      <a href="#">EXPLORE</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>EXPERTS</h1>
+    <p>Here are some experts around your location for your consult ...</p>
+  </div>
+
+  <!-- Search Input -->
+  <input type="text" ng-model="search" placeholder="Search for experts">
+
+ <!-- Expert Cards -->
+<expert-card 
+  ng-repeat="expert in experts | filter:search track by $index" 
+  expert="expert" 
+  index="$index" 
+  class="animate-fade">
+</expert-card>
+
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; Copyrights
+  </div>
+
+</body>
+</html>

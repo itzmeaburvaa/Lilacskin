@@ -1,0 +1,132 @@
+/* Reset and base styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f6fb;
+  color: #333;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #6B2B90, #AF79CA);
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* Questionnaire layout */
+.questionnaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  margin-top: 110px;
+}
+
+/* Center quiz box vertically and horizontally during quiz */
+.quiz-in-progress {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Question box */
+.question-box {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Question header */
+.question-header {
+  background: linear-gradient(90deg, #E8D4F5, #F4E6FB);
+  padding: 18px 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Options */
+.options {
+  padding: 20px;
+  background-color: #fff;
+}
+
+.options label {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.options input[type="radio"] {
+  margin-right: 10px;
+  accent-color: #D6A3EC;
+  transform: scale(1.2);
+}
+
+/* Completion */
+.complete-message {
+  text-align: center;
+  background: linear-gradient(135deg, #E6C8F0, #F8E6FF);
+  border: 1px solid #AF79CA;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 30px auto;
+  color: #6B2B90;
+}
+
+.complete-message h3 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.complete-message ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.complete-message li {
+  background: #ffffff;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h2 {
+    font-size: 20px;
+  }
+
+  .question-header {
+    font-size: 16px;
+  }
+
+  .options label {
+    font-size: 15px;
+  }
+}

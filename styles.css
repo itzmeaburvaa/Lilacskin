@@ -1,0 +1,313 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Georgia', serif;
+  background-color: #f8e6fc;
+  color: #3d1a4d;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: url('bg_img.avif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+input[type="text"][ng-model="search"] {
+  width: 90%;
+  max-width: 420px;
+  padding: 12px 18px;
+  margin: 30px auto 20px;
+  display: block;
+  font-size: 16px;
+  border: 2px solid #b991d6;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+}
+
+input[type="text"][ng-model="search"]:focus {
+  border-color: #7b6aff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(123, 106, 255, 0.4);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #5e2a84;
+  padding: 12px 24px;
+  color: white;
+}
+
+.left-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.menu-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+  background-color: #c69dd5;
+  color: #3d1a4d;
+}
+
+.header {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.header p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.expert-container {
+  display: flex;
+  justify-content: center;
+  margin: 25px auto;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 20px;
+}
+
+.expert-container.reverse .expert-box {
+  flex-direction: row-reverse;
+}
+
+
+.expert-box {
+  background-color: #fff;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 25px 30px;
+  gap: 30px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expert-box:hover {
+  border-color: #7b6aff;
+  box-shadow: 0 8px 20px rgba(93, 28, 134, 0.15);
+}
+
+.profile-pic {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-color: #d6a7e7;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.expert-info {
+  flex: 1;
+  text-align: left;
+}
+
+.expert-info.align-right {
+  text-align: right;
+}
+
+.expert-info h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #5e2a84;
+}
+
+.expert-info p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.footer {
+  background-color: #d6a7e7;
+  text-align: center;
+  padding: 16px;
+  font-weight: bold;
+  margin-top: auto;
+  font-size: 15px;
+}
+
+.animate-repeat.ng-enter {
+  transition: all 0.5s ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.animate-repeat.ng-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@media (max-width: 768px) {
+  .expert-box {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .expert-info,
+  .expert-info.align-right {
+    text-align: center;
+    margin: 0;
+  }
+
+  .profile-pic {
+    margin-bottom: 15px;
+  }
+}
+
+body {
+  animation: fadeInBody 1s ease-in-out;
+}
+
+@keyframes fadeInBody {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header h1, .header p {
+  animation: fadeSlideIn 1s ease forwards;
+  opacity: 0;
+}
+
+.header h1 {
+  animation-delay: 0.3s;
+}
+
+.header p {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.expert-box {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: boxFadeIn 0.8s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes boxFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.profile-pic {
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: scale(1.05);
+}
+
+/* === Menu Icon Wiggle on Hover === */
+.menu-icon {
+  transition: transform 0.2s ease;
+}
+
+.menu-icon:hover {
+  animation: wiggle 0.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+
+.nav-links a {
+  transition: transform 0.3s ease;
+}
+
+.nav-links a:hover {
+  transform: scale(1.1);
+}
+
+
+.footer {
+  animation: fadeInFooter 1.2s ease-in forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInFooter {
+  to {
+    opacity: 1;
+  }
+}
+
+
+.animate-repeat.ng-enter {
+  transition: all 0.5s ease-out;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.animate-repeat.ng-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
