@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="lilacApp" ng-controller="ProductController">
+<head>
+  <meta charset="UTF-8">
+  <title>LILAC</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    .navbar { display: flex; justify-content: space-between; padding: 15px; background: #8a2be2; color: white; }
+    .nav-links a { margin: 0 10px; color: white; text-decoration: none; }
+    .nav-links a.active-link { font-weight: bold; }
+    .products-container { display: flex; flex-wrap: wrap; gap: 15px; padding: 20px; }
+    .product-card { border: 1px solid #ddd; padding: 15px; width: 200px; text-align: center; border-radius: 8px; }
+    .product-card img { width: 100%; height: 150px; object-fit: cover; }
+    .product-name { font-weight: bold; margin: 10px 0; }
+    .buy-btn { display: block; background: #8a2be2; color: white; padding: 8px; text-decoration: none; margin-top: 5px; border-radius: 5px; }
+    .action-btn { margin: 5px; padding: 5px 10px; border: none; cursor: pointer; border-radius: 5px; }
+    .edit-btn { background: #4CAF50; color: white; }
+    .delete-btn { background: #f44336; color: white; }
+    form { margin: 20px; }
+    input, textarea { width: 100%; margin-bottom: 10px; padding: 8px; }
+    button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+    footer { text-align: center; padding: 15px; background: #f0f0f0; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="brand">LILAC</div>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a href="natural.html" class="active-link">PRODUCTS</a>
+      <a href="expert.html">EXPERTS</a>
+      <a href="explore.html">EXPLORE</a>
+    </div>
+  </nav>
+
+  <!-- Search -->
+  <main>
+    <div class="search-bar" style="padding: 15px;">
+      <input type="text" placeholder="Search" ng-model="searchQuery">
+    </div>
+
+    <!-- Products List -->
+    <section class="products-container">
+      <div class="product-card" ng-repeat="product in products | filter:searchQuery">
+        <img ng-src="{{product.img}}" alt="{{product.name}}">
+        <div class="product-name">{{product.name}}</div>
+        <div class="product-desc">{{product.desc}}</div>
+        <a class="buy-btn" ng-href="{{product.link}}" target="_blank">Buy Now</a>
+        <button class="action-btn edit-btn" ng-click="editProduct(product)">Edit</button>
+        <button class="action-btn delete-btn" ng-click="deleteProduct(product._id)">Delete</button>
+      </div>
+    </section>
+
+    <!-- Add/Edit Form -->
+    <h3 style="padding-left:20px;">{{ editMode ? 'Edit' : 'Add' }} Product</h3>
+    <form ng-submit="submitProduct()" style="padding: 20px; max-width: 400px;">
+      <input type="text" ng-model="newProduct.name" placeholder="Product Name" required>
+      <textarea ng-model="newProduct.desc" placeholder="Description" required></textarea>
+      <input type="text" ng-model="newProduct.img" placeholder="Image URL" required>
+      <input type="text" ng-model="newProduct.link" placeholder="Buy Link URL" required>
+      <button type="submit">{{ editMode ? 'Update' : 'Add' }}</button>
+      <button type="button" ng-click="cancelEdit()" ng-show="editMode">Cancel</button>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer>© Copyright LILAC</footer>
+
+
+<script>
+  var app = angular.module("lilacApp", []);
+
+  app.controller("MainController", function ($scope, $http) {
+    $scope.products = [];
+    $scope.newProduct = {};
+    $scope.editingProduct = null; // for tracking edit mode
+
+    // Fetch products from backend
+    $scope.loadProducts = function () {
+      $http.get("http://localhost:5000/api/products")
+        .then(function (response) {
+          $scope.products = response.data;
+        })
+        .catch(function (error) {
+          console.error("Error fetching products:", error);
+        });
+    };
+
+    // Add new product
+    $scope.addProduct = function (newProduct) {
+      $http.post("http://localhost:5000/api/products", newProduct)
+        .then(function (response) {
+          $scope.products.push(response.data);
+          $scope.newProduct = {};
+        })
+        .catch(function (error) {
+          console.error("Error adding product:", error);
+        });
+    };
+
+    // Delete product
+    $scope.deleteProduct = function (id, index) {
+      $http.delete("http://localhost:5000/api/products/" + id)
+        .then(function () {
+          $scope.products.splice(index, 1);
+        })
+        .catch(function (error) {
+          console.error("Error deleting product:", error);
+        });
+    };
+
+    // Enable edit mode
+    $scope.editProduct = function (product) {
+      $scope.editingProduct = angular.copy(product); // clone product
+    };
+
+    // Cancel edit
+    $scope.cancelEdit = function () {
+      $scope.editingProduct = null;
+    };
+
+    // Update product
+    $scope.updateProduct = function () {
+      $http.put("http://localhost:5000/api/products/" + $scope.editingProduct._id, $scope.editingProduct)
+        .then(function (response) {
+          // Find index and replace updated product
+          const index = $scope.products.findIndex(p => p._id === response.data._id);
+          if (index !== -1) {
+            $scope.products[index] = response.data;
+          }
+          $scope.editingProduct = null;
+        })
+        .catch(function (error) {
+          console.error("Error updating product:", error);
+        });
+    };
+
+    // Load products on page load
+    $scope.loadProducts();
+  });
+</script>
+
+</body>
+</html>

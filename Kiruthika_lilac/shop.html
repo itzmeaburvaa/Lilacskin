@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Cart
+        </title>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js">
+            
+        </script>
+        <script src="app.js"></script>
+    </head>
+    <body>
+        <div ng-app="myCart">
+            <h1>Cart</h1>
+            <div ng-controller="SLAdd as Adder">
+                <input type="text" placeholder="item name" ng-model="Adder.itemName">
+                <input type="text" placeholder="quantity" ng-model="Adder.quantity">
+                <button ng-click="Adder.addItem()">Add to Cart</button>
+            </div>
+            <div ng-controller="SLShow as Display">
+                <ul>
+                    <li ng-repeat="item in Display.items">{{item.quantity}} of {{item.name}}
+                        <button ng-click="Display.removeItem($index)">Remove</button>
+                    </li>
+                </ul>
+                </div>
+                </div>
+    </body>
+</html>

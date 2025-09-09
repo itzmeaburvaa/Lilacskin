@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="lilacApp" ng-controller="MainController">
+<head>
+  <meta charset="UTF-8">
+  <title>LILAC</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.js"></script>
+  <style>
+    /* All existing styles retained */
+    /* ... */
+     body {
+      min-height: 100vh;
+      background: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+                  url('bac.JPG') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .fade { transition: 0.5s ease-in-out; }
+    .ng-hide { opacity: 0; }
+        body {
+      min-height: 100vh;
+      background: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+                  url('bac.JPG') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      background-color: #4b306a;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+      margin-right: 20px;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      flex-grow: 1;
+    }
+
+    .nav-links a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      padding: 5px 10px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: #a083bc;
+      color: #fff;
+      border-radius: 8px;
+    }
+
+    .nav-links a.active-link {
+      background-color: #a083bc;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .search-bar {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .search-bar input {
+      width: 40%;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .filter-tabs button,
+    .filter-tabs a button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ddd;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .filter-tabs button:hover {
+      background-color: #c2a5df;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .filter-tabs a {
+      text-decoration: none;
+    }
+
+    .filter-tabs a.active-link button {
+      background-color: #a083bc;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .subcategories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px;
+    }
+
+    .subcategories button {
+      padding: 10px 15px;
+      background-color: #eee;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .subcategories button:hover {
+      background-color: #c2a5df;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .subcategories .active-sub {
+      background-color: #a083bc;
+      color: white;
+    }
+
+    .products-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product-card {
+      width: 23%;
+      margin: 1% 1%;
+      background-color: rgba(248, 248, 248, 0.9); /* slightly transparent */
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+      box-sizing: border-box;
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #4b306a;
+      font-size: 15px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .buy-btn {
+      background-color: #a083bc;
+      color: white;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: #4b306a;
+    }
+
+    footer {
+      background-color: rgba(227, 201, 241, 0.95);
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      color: #4b306a;
+      font-weight: bold;
+    }
+
+    @media (max-width: 1000px) {
+      .product-card {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-card {
+        width: 100%;
+      }
+    }
+
+    .fade.ng-hide {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .fade.ng-show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+ <nav class="navbar">
+    <div class="menu-icon">&#9776;</div>
+    <div class="brand">LILAC</div>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a href="natural.html" class="active-link">PRODUCTS</a>
+      <a href="expert.html">EXPERTS</a>
+      <a href="explore.html">EXPLORE</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="search-bar">
+      <input type="text" placeholder="Search" ng-model="searchQuery">
+    </div>
+    <div style="text-align:center; font-style:italic; color:#888;">
+      Showing results for: <strong ng-bind="searchQuery || 'All Products'"></strong>
+    </div>
+    <div class="filter-tabs">
+      <a href="natural.html"><button>NATURAL</button></a>
+      <a href="artificial.html" class="active-link"><button>ARTIFICIAL</button></a>
+      <a href="ratings.html"><button>RATINGS</button></a>
+    </div>
+
+    <section class="products-container">
+      <div class="product-card fade" ng-repeat="product in products | filter:searchQuery | productFilter" my-directive>
+        <img ng-src="{{product.img}}" alt="{{product.name}}">
+        <div class="product-name" ng-bind="product.name"></div>
+        <div class="product-desc" ng-bind="product.desc"></div>
+        <a class="buy-btn" ng-href="{{product.link}}" target="_blank">Buy Now</a>
+        <p class="fade" ng-show="showDetails">Extra Info: Featured product</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Copyright
+  </footer>
+
+  <script>
+    var app = angular.module('lilacApp', ['ngAnimate']);
+
+    app.value('ProductData', [
+      { name: 'Derma Co Face Serum', img: 'ser.jpg', desc: 'Glowing skin serum enriched with Vitamin C.', link: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fthedermaco.com%2Fproduct%2F15-vitamin-c-face-serum-30ml%3Fsrsltid%3DAfmBOor-RtkAiZEA1IdLxhMgOwM8vmOI_gVR5Zu9TeXBZe4tEq781ZxS&psig=AOvVaw2nTI2-w9O3UUqOhRCUdSS_&ust=1753465062564000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCMDq5sSE1o4DFQAAAAAdAAAAABAE' },
+      { name: 'Love And Beauty', img: 'shamp.jpg', desc: 'Natural hair strengthening shampoo.', link: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Flovebeautyandplanet.in%2Fproducts%2Fargan-oil-and-lavender-sulfate-free-anti-frizz-shampoo-200ml%3Fsrsltid%3DAfmBOoofFnwRAjFMkLFt2wfygZyCrEP61ShC7aQNZoDzTgnR8_JL6L1h&psig=AOvVaw2Tgr5dNQbOXNiZOdugJVLz&ust=1753464847127000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCIjJ0d2D1o4DFQAAAAAdAAAAABAK' },
+      { name: ' Derma Co Sunscreen', img: 'sun.jpg', desc: 'SPF 50+ for complete sun protection.', link: 'https://www.google.com/imgres?q=derma%20co%20sunscreen%20images&imgurl=https%3A%2F%2Frukminim2.flixcart.com%2Fimage%2F704%2F1056%2Fxif0q%2Fsunscreen%2Fi%2Fk%2Fc%2F50-1-hyaluronic-sunscreen-aqua-ultra-light-gel-with-spf-50-pa-original-imahadwhhsbzdhqc.jpeg%3Fq%3D90%26crop%3Dfalse&imgrefurl=https%3A%2F%2Fwww.flipkart.com%2Fderma-co-1-hyaluronic-sunscreen-aqua-ultra-light-gel-spf-50-pa-broad-spectrum-uv-a-b-blue-protection%2Fp%2Fitme144324f59479&docid=KxucWCvDhtMbUM&tbnid=uOKK5R9cmwu3UM&vet=12ahUKEwjb-onXhNaOAxXr1zgGHd2HEEsQM3oECBUQAA..i&w=704&h=704&hcb=2&ved=2ahUKEwjb-onXhNaOAxXr1zgGHd2HEEsQM3oECBUQAA' },
+      { name: 'Wish Care', img: 'lip.jpg', desc: 'Matte finish long-lasting lipstick.', link: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fofflinebd.com%2Fproduct%2Fwishcare-ceramide-lip-balm-spf50-tinted%2F&psig=AOvVaw2WjAMyzjDGpAnafksTskbe&ust=1753465208533000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCPix8I-F1o4DFQAAAAAdAAAAABAE' },
+      { name: 'Plum', img: 'moi.jpg', desc: 'Hydrating lotion for dry skin.', link: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fbeautifulstore.in%2Fproduct%2Fplum-salicylic-lactic-acid-skin-smoothing-gel-moisturizer-fights-acne-improves-skin-texture-hydrates-smoothens-skin-lightweight-gel-based-100-vegan-50g%2F%3Fsrsltid%3DAfmBOoqdX_FjcgjqaikeSqefzjxQyxUnxJMcPO6-HleYCqRdUBEpL6oj&psig=AOvVaw32st6Xxn1e24MrxGhr9tMj&ust=1753465279785000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCLjwmayF1o4DFQAAAAAdAAAAABAE' },
+      { name: 'Vaseline', img: 'lot.jpg', desc: 'get a smooth skin', link: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiQRgw6F0RrhxfGMFuAoqls62UqafQGtUGXA&s' },
+      { name: 'plum Hair Serum', img: 'seri.jpg', desc: 'Protects hair from heat and frizz.', link: 'https://www.google.com/url?sa=i&url=https%3A%2F%2Fplumgoodness.com%2Fproducts%2Fplum-coconut-squalane-nutri-shine-hair-serum-contains-coconut-oil-squalene-almond-oil-smoothens-and-adds-glossy-shine-paraben-free-100-vegan%3Fsrsltid%3DAfmBOor0moj9DEBP0U1FmZ2QUF-_kDypLUbxGoGf_Q0g8ZmzY8TObJbS&psig=AOvVaw2mDKWO33chuPL2252owc2L&ust=1753465589382000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCPjd6cGG1o4DFQAAAAAdAAAAABAE' }
+    ]);
+
+    app.service('CategoryService', function() {
+      var currentCategory = 'Artificial';
+      this.getCategory = function() { return currentCategory; };
+      this.setCategory = function(cat) { currentCategory = cat; };
+    });
+
+    app.factory('ProductFactory', function(ProductData) {
+      return {
+        getProducts: function() {
+          return ProductData;
+        }
+      };
+    });
+
+    app.filter('productFilter', function() {
+      return function(items) {
+        return items.filter(item => item.name && item.name.length > 3);
+      };
+    });
+
+    app.directive('myDirective', function() {
+      return {
+        restrict: 'A',
+        link: function(scope, element, attrs) {
+          element.on('mouseenter', function() {
+            element.css('box-shadow', '0 8px 16px rgba(0,0,0,0.2)');
+          });
+          element.on('mouseleave', function() {
+            element.css('box-shadow', '0 4px 10px rgba(0,0,0,0.1)');
+          });
+        }
+      };
+    });
+
+    app.controller('MainController', ['$scope', 'ProductFactory', 'CategoryService',
+      function($scope, ProductFactory, CategoryService) {
+        $scope.products = ProductFactory.getProducts();
+        $scope.category = CategoryService.getCategory();
+        $scope.setCategory = function(cat) {
+          CategoryService.setCategory(cat);
+          $scope.category = cat;
+        };
+        $scope.showDetails = true;
+      }
+    ]);
+  </script>
+</body>
+</html>

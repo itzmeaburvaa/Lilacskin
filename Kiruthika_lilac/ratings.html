@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="lilacApp" ng-controller="RatingsController">
+<head>
+  <meta charset="UTF-8">
+  <title>LILAC - Ratings</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.js"></script>
+  <style>
+    body {
+      min-height: 100vh;
+      background-image: url('bac.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+
+    }
+
+    .fade.ng-enter, .fade.ng-leave {
+      transition: 0.5s linear all;
+      opacity: 0;
+    }
+
+    .fade.ng-enter-active {
+      opacity: 1;
+    }
+
+    .navbar {
+      background-color: #3c215a;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-links a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links .active {
+      border-bottom: 3px solid #b69edc;
+      padding-bottom: 5px;
+    }
+    .search-bar {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .filter-tabs {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .filter-tabs a button {
+      padding: 10px 25px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #e0e0e0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .filter-tabs .active-link button {
+      background: #b69edc;
+      color: white;
+    }
+    .product-box {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-bottom: 1px solid #ccc;
+    }
+    .product-img img {
+      width: 180px;
+      border-radius: 10px;
+    }
+    .product-info {
+      max-width: 600px;
+    }
+    .product-info h2 {
+      margin: 0;
+    }
+    .rating {
+      color: #388e3c;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .reviews {
+      color: #2e7d32;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .desc {
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .price {
+      font-size: 18px;
+      color: #000;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #e0c9f3;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo" ng-bind="appName"></span>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a class="active" href="natural.html">PRODUCTS</a>
+      <a href="expert.html">EXPERTS</a>
+      <a href="explore.html">EXPLORE</a>
+    </div>
+  </nav>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search" ng-model="searchQuery">
+    <br><br>
+    <label>Min Rating: </label>
+    <input type="number" ng-model="minRating" min="0" max="5" step="0.1" style="width: 60px;">
+  </div>
+
+  <div class="filter-tabs">
+    <a href="natural.html"><button>NATURAL</button></a>
+    <a href="artificial.html"><button>ARTIFICIAL</button></a>
+    <a href="ratings.html" class="active-link"><button>RATINGS</button></a>
+  </div>
+
+  <div class="product-box fade" ng-repeat="product in products | filter:searchQuery | productFilter:minRating">
+    <div class="product-img">
+      <img ng-src="{{product.img}}" alt="{{product.name}}">
+    </div>
+    <div class="product-info">
+      <h2>{{product.name}}</h2>
+      <p class="rating">
+        <input type="number" ng-model="product.rating" step="0.1" min="0" max="5" style="width: 60px;">
+        ★ <rating-label score="product.rating"></rating-label>
+      </p>
+      <p class="reviews">{{product.reviews}} Verified Reviews</p>
+      <p class="desc">{{product.desc}}</p>
+      <p class="price"><strong>Sale price ₹{{product.price}}</strong></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© {{appName}} 2025</p>
+  </footer>
+
+  <script>
+    const app = angular.module('lilacApp', ['ngAnimate']);
+
+    app.value("appName", "LILAC");
+
+    app.service("ProductService", function () {
+      this.getProducts = function () {
+        return [
+          {
+            name: "Hair Growth Serum",
+            img: "serum.jpg",
+            rating: 4.75,
+            reviews: 149,
+            price: 799,
+            desc: "Advanced serum for hair thinning, with Redensyl and Baicapil."
+          },
+          {
+            name: "Herbal Anti-Acne Face Pack",
+            img: "pip.jpg",
+            rating: 4.5,
+            reviews: 98,
+            price: 499,
+            desc: "Natural herbal pack to reduce acne and blackheads."
+          }
+        ];
+      };
+    });
+
+    app.factory("ProductFactory", function () {
+      return {
+        getDiscount: function (price) {
+          return price > 700 ? "10% Off" : "5% Off";
+        }
+      };
+    });
+
+    app.filter("productFilter", function () {
+      return function (products, minRating) {
+        return products.filter(p => !minRating || p.rating >= minRating);
+      };
+    });
+
+    app.directive("ratingLabel", function () {
+      return {
+        restrict: 'E',
+        scope: { score: '=' },
+        template: `<span style="color: #888;">({{ label }})</span>`,
+        link: function (scope) {
+          scope.$watch('score', function (newVal) {
+            if (newVal >= 4.5) scope.label = 'Excellent';
+            else if (newVal >= 3) scope.label = 'Good';
+            else scope.label = 'Average';
+          });
+        }
+      };
+    });
+
+    app.controller("RatingsController", function ($scope, ProductService, ProductFactory, appName) {
+      $scope.appName = appName;
+      $scope.products = ProductService.getProducts();
+      $scope.searchQuery = "";
+      $scope.minRating = 0;
+    });
+  </script>
+</body>
+</html>

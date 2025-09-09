@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admission List - V Care</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; background-color: #f6f6f6;">
+
+  <div style="max-width: 800px; margin: 60px auto; background-color: #e2dff1; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #333369; margin-bottom: 30px;">Patient Admission List</h2>
+    <div id="admissionList" style="font-size: 16px;"></div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="reg.html" style="text-decoration: none; color: #333369; font-weight: bold;">← Back to Admission Form</a>
+    </div>
+  </div>
+
+  <script>
+    const listContainer = document.getElementById("admissionList");
+    const admissions = JSON.parse(localStorage.getItem("admissions") || "[]");
+
+    if (admissions.length === 0) {
+      listContainer.innerHTML = "<p>No admissions found.</p>";
+    } else {
+      admissions.forEach((patient, index) => {
+        const div = document.createElement("div");
+        div.style.marginBottom = "20px";
+        div.style.padding = "15px";
+        div.style.border = "1px solid #bbb";
+        div.style.borderRadius = "8px";
+        div.style.backgroundColor = "#fefefe";
+        div.innerHTML = `
+          <strong>Patient ${index + 1}</strong><br>
+          <b>Name:</b> ${patient.name}<br>
+          <b>DOB:</b> ${patient.dob}<br>
+          <b>Gender:</b> ${patient.gender}<br>
+          <b>Guardian:</b> ${patient.guardian}<br>
+          <b>Phone:</b> ${patient.phone}<br>
+          <b>Admission Date:</b> ${patient.admissionDate}<br>
+          <b>Symptoms:</b> ${patient.symptoms}
+        `;
+        listContainer.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>

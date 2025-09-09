@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - V Care</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f6f6f6;
+      overflow-x: hidden;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.5s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .header {
+      background-color: #d6d2df;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: #333369;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .nav-links a {
+      background-color: #c3bdd8;
+      color: #333369;
+      padding: 8px 18px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      margin-left: 10px;
+    }
+
+    .footer {
+      background-color: #d6d2df;
+      color: #333369;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    .footer-columns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-columns div {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="header fade-in">
+    <h1>V Care</h1>
+    <div class="nav-links">
+      <a href="1.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+    </div>
+  </div>
+  <div style="padding: 30px;" class="fade-in">
+    <h2 style="color: #333369;">About Us</h2>
+    <p style="font-size: 18px; line-height: 1.6; color: #2b2b2b;">
+      VCare is a leading pediatric hospital dedicated to nurturing and healing children with compassion and expertise.
+      Our team of specialists and nurses create a comforting environment where little ones feel safe and supported.
+    </p>
+  </div>
+  <div style="padding: 30px;" class="fade-in">
+    <h2 style="text-align: center; color: #333369; font-size: 24px; margin-bottom: 20px;">
+      Welcome to VCare - Watch Our Hospital Tour
+    </h2>
+    <div style="display: flex; justify-content: center;">
+      <video width="80%" controls style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+        <source src="hos.mov" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+  <div style="padding: 30px;" class="fade-in">
+  <h2 style="text-align: center; color: #333369; font-size: 24px; margin-bottom: 20px;">
+    Listen to Our Introduction Audio
+  </h2>
+  <div style="display: flex; justify-content: center;">
+    <audio controls style="width: 80%; max-width: 600px; border-radius: 8px;">
+      <source src="call.mp3" type="audio/mp3">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+</div>
+  <div class="footer fade-in">
+    <div class="footer-columns">
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Mon - Fri: 9:00 AM - 8:00 PM</p>
+        <p>Sat - Sun: 10:00 AM - 6:00 PM</p>
+      </div>
+      <div>
+        <h4>Address</h4>
+        <p>VCare Paediatric Hospital</p>
+        <p>123 Rainbow Street</p>
+        <p>Chennai, Tamil Nadu - 600001</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: support@vcarehospital.in</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 V Care Paediatric Hospital. All rights reserved.
+    </div>
+  </div>
+
+</body>
+</html>
